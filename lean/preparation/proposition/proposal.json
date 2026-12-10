@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\varphi(n)$ is Euler’s totient function and $\\tau(n)$ counts all positive divisors of $n$. The ratios are taken in $\\mathbb{Q}$.",
+      "id": "rational-ratio",
+      "lean_fragment": "let ratio (n : ℕ) : ℚ := (Nat.totient n : ℚ) / (n.divisors.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS A394407 lists the positive integers $k$ for which $r(m)\\ne r(k)$ for every positive integer $m<k$.",
+      "id": "first-occurrence",
+      "lean_fragment": "0 < p ∧ ∀ m : ℕ, 0 < m → m < p → ratio m ≠ ratio p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Huber’s conjecture that every prime $p\\ne 3$ belongs to A394407.",
+      "id": "prime-membership",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ≠ 3 →\n    0 < p ∧ ∀ m : ℕ, 0 < m → m < p → ratio m ≠ ratio p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-807cddcc2012682f0d2873d31163ef4809488558",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target captures the whole prime-membership assertion by taking rational quotients and comparing the candidate against every earlier positive index.",
+      "credit": "Felix Huber is credited for the OEIS conjecture. The entry gives March 28, 2026 as its author date. TrureTuring supplies the subsequent universal Lean proof.",
+      "motivation": "A394407 tracks the first occurrence of the ratio between Euler’s totient and the number of positive divisors. The conjecture identifies the primes where a new value must occur.",
+      "statement": "For each positive integer $n$, set $r(n)=\\varphi(n)/\\tau(n)$. OEIS A394407 lists the positive integers $k$ for which $r(m)\\ne r(k)$ for every positive integer $m<k$.\n\nProve Huber’s conjecture that every prime $p\\ne 3$ belongs to A394407.",
+      "title": "Huber’s prime-membership conjecture for OEIS A394407"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有理数除法表达完整猜想，将候选素数处的比值与每个更小正整数处的比值逐一比较。",
+      "credit": "Felix Huber 是 OEIS 条目及猜想的署名作者，条目署名日期为 2026 年 3 月 28 日。完整 Lean 证明由 TrureTuring 提供。",
+      "motivation": "A394407 记录欧拉函数值与正约数个数之比的首次出现位置。猜想指出，除 3 以外的每个素数均为首次出现的位置。",
+      "statement": "对每个正整数 $n$，令 $r(n)=\\varphi(n)/\\tau(n)$。OEIS A394407 收录使得 $r(m)\\ne r(k)$ 对每个小于 $k$ 的正整数 $m$ 都成立的正整数 $k$。\n\n证明 Huber 的猜想，即每个满足 $p\\ne 3$ 的素数 $p$ 都是 A394407 的项。",
+      "title": "Huber 关于 OEIS A394407 的素数入列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133607-EC36-HuberA394407TotientTauPrimes",
+  "review_scope": {
+    "boundary_cases": "Index 0 is outside the comparison range, and index 1 is included for primes. Prime 2 is covered. The collision with 1 explains the exclusion of 3.",
+    "correspondence": {
+      "conclusion": "Every qualifying prime is positive and has a different ratio from that of every earlier positive index, which is membership in A394407.",
+      "correspondence": "The absence of an earlier equal ratio in the entry name is expressed by universal disequality. Substitution of p for k gives the conclusion of the Lean implication.",
+      "definitions": "The sequence records first occurrences of Euler’s totient divided by the number of positive divisors. Lean casts both counts to ℚ.",
+      "hypotheses": "The candidate is prime and different from 3. The comparison index is a smaller positive natural number.",
+      "reviewer": "site-review-xXZteQJtsYTpo32Osq1CCkxYzK6dDS7pgr5sNau4VWc",
+      "scope": "The two reformulations in COMMENTS describe the same inclusion. Composite classification and the equal-ratio characterization in the TrureTuring archive concern distinct questions.",
+      "source_statement": "The opening sentence of COMMENTS states that every prime other than 3 belongs to A394407. The entry name defines the sequence predicate."
+    },
+    "dependencies": "The target imports Mathlib.Data.Nat.Totient. The separate proof file imports the fixed TrureTuring theorem, whose statement unfolds to the target.",
+    "domains": "The indices are naturals with positive guards and the quotient is in the rational numbers.",
+    "nonvacuity": "Prime 2 satisfies the outer guards and index 1 satisfies the inner guards. Their distinct quotient values are 1/2 and 1.",
+    "preparer": "site-publication-807cddcc2012682f0d2873d31163ef4809488558",
+    "reviewer": "site-review-xXZteQJtsYTpo32Osq1CCkxYzK6dDS7pgr5sNau4VWc",
+    "source_sha256": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea",
+    "target_digest": "45234921731aae104bde599293dd5592ee568b784db7f9ffe377adc22db4bcb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Felix Huber"
+    ],
+    "locator": "A394407, COMMENTS, the unnumbered paragraph beginning “Conjecture: All primes p != 3 are in the sequence”. The entry name defines the sequence. EXAMPLE explains the exception at 3.",
+    "path": "README.md",
+    "prior_credit": "Felix Huber is credited with the conjecture in A394407. The entry reports verification for all primes below one million. TrureTuring’s D5.S3.Arith.OeisA394407TotientTauPrimes.result proves the full assertion at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "807cddcc2012682f0d2873d31163ef4809488558",
+    "sha256": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea"
+  },
+  "source_digest": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea",
+  "sources": {
+    "README.md": {
+      "sha256": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Totient\n\ndef wishpool_target_prop : Prop :=\n  let ratio (n : ℕ) : ℚ := (Nat.totient n : ℚ) / (n.divisors.card : ℚ)\n  ∀ p : ℕ, p.Prime → p ≠ 3 →\n    0 < p ∧ ∀ m : ℕ, 0 < m → m < p → ratio m ≠ ratio p\n",
+    "state": "preparing",
+    "target_digest": "45234921731aae104bde599293dd5592ee568b784db7f9ffe377adc22db4bcb5"
+  },
+  "target_id": "proposition"
+}

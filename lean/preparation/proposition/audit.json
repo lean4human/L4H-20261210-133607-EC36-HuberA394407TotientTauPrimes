@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 both counts are 1. The positivity guards remove index 0 from the claim and the comparisons.",
+      "clause": "rational-ratio",
+      "conclusion": "The local Lean quotient gives precisely the rational ratio used at both indices in the first-occurrence comparison.",
+      "definitions": "Nat.totient n gives Euler’s totient and n.divisors.card counts all positive divisors. Both are cast to ℚ before division.",
+      "dependencies": "The target imports Mathlib.Data.Nat.Totient. Its ratio uses natural totient, divisor finset cardinality and the rational field operations.",
+      "hypotheses": "The indices come from a prime p and a comparison index m with 0 < m. Each positive input has divisor 1, so its divisor count is nonzero.",
+      "nonvacuity": "For example, p = 2 and m = 1 are admissible, and the ratios are 1/2 at 2 and 1 at 1.",
+      "quantifiers": "The ratio is defined for each positive integer n. The Lean expression ranges over naturals and is evaluated only at the positive candidate and comparison indices.",
+      "scope_and_credit": "The ratio in the OEIS entry name is Huber’s phi divided by tau. The frozen text makes the function names and rational domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Candidate k = 1 has an empty predecessor range in the general sequence definition. For prime candidates, index 1 is included and the candidate itself is excluded.",
+      "clause": "first-occurrence",
+      "conclusion": "The proposition concludes that p is positive and its ratio differs from every earlier positive ratio, exactly the predicate in the entry name.",
+      "definitions": "The first conjunct is candidate positivity. The second conjunct uses pointwise disequality of rational ratios to express first occurrence.",
+      "dependencies": "The first-occurrence predicate uses natural order and the locally defined quotient. Its disequality is in ℚ.",
+      "hypotheses": "The smaller-index hypotheses are positivity and strict order. They admit earlier primes and composites alike.",
+      "nonvacuity": "For p = 2, index 1 lies in the predecessor range. The EXAMPLE collision at 3 illustrates when membership fails.",
+      "quantifiers": "Every natural comparison index m with 0 < m and m < k is considered. The target instantiates the positive candidate k with p.",
+      "scope_and_credit": "OEIS HTML line 131 defines membership by first occurrence. This compares equality of values and imposes no monotonicity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime 2 is covered. Prime 3 is excluded, with the EXAMPLE collision r(1) = r(3) = 1 explaining the exception.",
+      "clause": "prime-membership",
+      "conclusion": "The assertion runs from primality and p ≠ 3 to A394407 membership, the positive direction stated in the opening sentence of COMMENTS.",
+      "definitions": "Nat.Prime supplies the usual primality predicate. Membership is the first-occurrence predicate defined in the entry name.",
+      "dependencies": "The target depends on Mathlib natural primality, totient, divisor cardinality and rational arithmetic. The separate Solution.lean cites TrureTuring.",
+      "hypotheses": "The guards require p to be prime and p ≠ 3. The finite check in COMMENTS imposes no bound on the universal target.",
+      "nonvacuity": "Prime 2 satisfies both guards and admits m = 1 as a comparison, with distinct rational values 1/2 and 1.",
+      "quantifiers": "The outer quantifier runs over all natural p. Under the two guards, the nested universal quantifier compares every earlier positive m.",
+      "scope_and_credit": "The original conjecture is credited to Felix Huber at the A394407 source. TrureTuring’s fixed result supplies the universal Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f198c9ec3bb243e2fe07e5c6b52f5948c030d5944f931e5dc72a9b1d874a6c1",
+  "repository": "lean4human/L4H-20261210-133607-EC36-HuberA394407TotientTauPrimes",
+  "reviewer_operation": "site-review-xXZteQJtsYTpo32Osq1CCkxYzK6dDS7pgr5sNau4VWc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry name fixes the quotient and the first-occurrence predicate. The opening statement in COMMENTS asserts prime membership, with two equivalent formulations in the same paragraph. The EXAMPLE collision explains the exclusion of 3. The numerical check describes supporting context. The recorded clauses account for the quotient, the positive predecessor comparison and the full prime implication.",
+  "source_digest": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea",
+  "target_id": "proposition"
+}
