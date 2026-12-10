@@ -24,6 +24,30 @@
           "value": "猜想断言这一比值在每个异于 3 的素数处均为首次出现，将条目所载的有限验证推广到该范围内的所有素数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index 0 is outside the comparison range, and index 1 is included for primes. Prime 2 is covered. The collision with 1 explains the exclusion of 3.",
+        "correspondence": {
+          "conclusion": "Every qualifying prime is positive and has a different ratio from that of every earlier positive index, which is membership in A394407.",
+          "correspondence": "The absence of an earlier equal ratio in the entry name is expressed by universal disequality. Substitution of p for k gives the conclusion of the Lean implication.",
+          "definitions": "The sequence records first occurrences of Euler’s totient divided by the number of positive divisors. Lean casts both counts to ℚ.",
+          "hypotheses": "The candidate is prime and different from 3. The comparison index is a smaller positive natural number.",
+          "reviewer": "site-review-xXZteQJtsYTpo32Osq1CCkxYzK6dDS7pgr5sNau4VWc",
+          "scope": "The two reformulations in COMMENTS describe the same inclusion. Composite classification and the equal-ratio characterization in the TrureTuring archive concern distinct questions.",
+          "source_statement": "The opening sentence of COMMENTS states that every prime other than 3 belongs to A394407. The entry name defines the sequence predicate."
+        },
+        "dependencies": "The target imports Mathlib.Data.Nat.Totient. The separate proof file imports the fixed TrureTuring theorem, whose statement unfolds to the target.",
+        "domains": "The indices are naturals with positive guards and the quotient is in the rational numbers.",
+        "evidence": {
+          "audit_sha256": "637ded816957d61c9c26b19d4c9e508f60153b30ceaae8beb5c13fe779215c10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f198c9ec3bb243e2fe07e5c6b52f5948c030d5944f931e5dc72a9b1d874a6c1"
+        },
+        "nonvacuity": "Prime 2 satisfies the outer guards and index 1 satisfies the inner guards. Their distinct quotient values are 1/2 and 1.",
+        "preparer": "site-publication-807cddcc2012682f0d2873d31163ef4809488558",
+        "reviewer": "site-review-xXZteQJtsYTpo32Osq1CCkxYzK6dDS7pgr5sNau4VWc",
+        "source_sha256": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea",
+        "target_digest": "45234921731aae104bde599293dd5592ee568b784db7f9ffe377adc22db4bcb5"
+      },
       "source": {
         "authors": [
           "Felix Huber"
@@ -34,7 +58,7 @@
         "revision": "807cddcc2012682f0d2873d31163ef4809488558",
         "sha256": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45234921731aae104bde599293dd5592ee568b784db7f9ffe377adc22db4bcb5"
     }
   }
