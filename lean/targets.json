@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133607-EC36-HuberA394407TotientTauPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, set $r(n)=\\varphi(n)/\\tau(n)$. OEIS A394407 lists the positive integers $k$ for which $r(m)\\ne r(k)$ for every positive integer $m<k$.\n\nProve Huber’s conjecture that every prime $p\\ne 3$ belongs to A394407.",
+          "title": "Huber’s prime-membership conjecture for OEIS A394407",
+          "value": "The conjecture identifies the first occurrence of the ratio at each prime apart from 3, extending the finite verification reported in the entry to all primes in its stated range."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $r(n)=\\varphi(n)/\\tau(n)$。OEIS A394407 收录使得 $r(m)\\ne r(k)$ 对每个小于 $k$ 的正整数 $m$ 都成立的正整数 $k$。\n\n证明 Huber 的猜想，即每个满足 $p\\ne 3$ 的素数 $p$ 都是 A394407 的项。",
+          "title": "Huber 关于 OEIS A394407 的素数入列猜想",
+          "value": "猜想断言这一比值在每个异于 3 的素数处均为首次出现，将条目所载的有限验证推广到该范围内的所有素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "A394407, COMMENTS, the unnumbered paragraph beginning “Conjecture: All primes p != 3 are in the sequence”. The entry name defines the sequence. EXAMPLE explains the exception at 3.",
+        "path": "README.md",
+        "prior_credit": "Felix Huber is credited with the conjecture in A394407. The entry reports verification for all primes below one million. TrureTuring’s D5.S3.Arith.OeisA394407TotientTauPrimes.result proves the full assertion at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "807cddcc2012682f0d2873d31163ef4809488558",
+        "sha256": "fc12f9e9003a4821809b5b91be8e5e083b60350ab9fce181de46987f3fbff3ea"
+      },
+      "state": "preparing",
+      "target_digest": "45234921731aae104bde599293dd5592ee568b784db7f9ffe377adc22db4bcb5"
+    }
+  }
 }
